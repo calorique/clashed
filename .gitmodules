@@ -1,0 +1,7 @@
+[submodule "src/mihomo"]
+	path = src/mihomo
+	url = https://github.com/calorique/mihomo.git
+	branch = Meta
+[submodule "src/metacubexd"]
+	path = src/metacubexd
+	url = https://github.com/calorique/metacubexd.git
