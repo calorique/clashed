@@ -13,3 +13,8 @@ build/
 .output/
 .vite/
 coverage/
+
+# top-level build outputs
+/bin/
+/src/metacubexd/packages/ui/.output/
+/src/metacubexd/packages/ui/.nuxt/

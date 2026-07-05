@@ -92,6 +92,31 @@ pnpm dev        # http://localhost:3000
 pnpm dev:mock   # without a real backend
 ```
 
+## Top-level orchestration
+
+`make` (or `pnpm` scripts via the root `package.json`) fans out into
+each submodule. Run `make help` for the full list.
+
+| Command | Effect |
+|---|---|
+| `make init` | `git submodule update --init --recursive` |
+| `make install` | `pnpm install` in metacubexd |
+| `make build-mihomo` | compile mihomo to `./bin/mihomo` (45 MB Mach-O) |
+| `make build-ui` | nuxt build the dashboard to `src/metacubexd/packages/ui/.output` |
+| `make build` | both of the above |
+| `make dev-ui` | start metacubexd dev server on `http://localhost:3000` |
+| `make dev-ui-mock` | same, but with `MOCK_MODE=true` (no backend needed) |
+| `make test-mihomo` | `go test` against the packages we own (skips `listener/inbound` flake) |
+| `make test-ui` | vitest unit tests in metacubexd |
+| `make test` | both of the above |
+| `make typecheck` | `vue-tsc --noEmit` |
+| `make lint` | `eslint --fix` on the UI |
+| `make check` | full pre-merge gate (typecheck + lint + test) |
+| `make clean` | remove `./bin/` and `.output/` |
+
+Equivalent `npm run <x>` works because the root `package.json` mirrors
+the same targets. Use whichever feels closer to your muscle memory.
+
 ## Status
 
 - `calorique/metacubexd` `main` is 6 commits ahead of upstream

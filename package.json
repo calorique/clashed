@@ -1,0 +1,31 @@
+{
+  "name": "clashed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Our forks of mihomo (smart-select, /grades REST) + metacubexd (grades matrix page), bundled as a monorepo.",
+  "scripts": {
+    "init": "git submodule update --init --recursive",
+    "install:ui": "cd src/metacubexd && pnpm install",
+    "build:mihomo": "cd src/mihomo && go build -o ../../bin/mihomo ./",
+    "build:ui": "cd src/metacubexd/packages/ui && pnpm build",
+    "build": "npm run build:mihomo && npm run build:ui",
+    "dev:ui": "cd src/metacubexd/packages/ui && pnpm dev",
+    "dev:ui:mock": "cd src/metacubexd/packages/ui && pnpm dev:mock",
+    "test:mihomo": "cd src/mihomo && go test ./... -count=1",
+    "test:ui": "cd src/metacubexd/packages/ui && pnpm test:unit",
+    "test": "npm run test:mihomo && npm run test:ui",
+    "lint:ui": "cd src/metacubexd/packages/ui && pnpm lint",
+    "typecheck:ui": "cd src/metacubexd/packages/ui && pnpm typecheck",
+    "check": "npm run typecheck:ui && npm run lint:ui && npm run test"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  },
+  "keywords": [
+    "mihomo",
+    "metacubexd",
+    "monorepo",
+    "submodules"
+  ]
+}
